@@ -15,16 +15,19 @@ authlib
 python-jose[cryptography]
 itsdangerous
 pwdlib[argon2]
+slowapi
 
 # Environment
 python-dotenv
 
 # Cache / OTP
 redis
-
+aiosmtplib
+ 
 # Validation
 pydantic
 pydantic[email]
+email-validator
 
 # PDF Processing
 PyMuPDF
@@ -33,10 +36,10 @@ PyMuPDF
 langchain
 langchain-core
 langchain-community
-langchain-text-splitters
+langchain-text-splitters 
 
-# LLM
+# LLM 
 langchain-groq
 
 # Embeddings
-sentence-transformers
+langchain-google-genai
