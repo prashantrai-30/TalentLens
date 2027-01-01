@@ -1,22 +1,31 @@
 from fastapi import FastAPI, BackgroundTasks
+from auth.jwt_auth import router
 from pydantic import EmailStr
 from fastapi.middleware.cors import CORSMiddleware
+from config import limiter, FRONTEND_URL
 
 app = FastAPI(
-    title="Talentlens.ai API",
+    title="Hirelense.ai API",
     description="Resume Parser & Candidate Assessment Backend API",
     version="1.0.0",
 )
 
+allowed_origins = ["http://localhost:5173", "https://hirelense.ai.vercel.app"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 
 @app.get("/")
 async def root():
-    return {"status": "Healthy", "message": "Talentlens.ai Backend Running Successfully"}
+    return {"status": "Healthy", "message": "Hirelense.ai Backend Running Successfully"}
+
+
+app.state.limiter = limiter
+
+app.include_router(router)
