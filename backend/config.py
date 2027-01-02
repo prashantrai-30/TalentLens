@@ -37,7 +37,7 @@ def hash_refresh_token(token: str) -> str:
 
 
 OTP_EXPIRY_SECONDS = 300
-IS_PRODUCTION = os.getenv("ENV") == "production"
+IS_PRODUCTION = os.getenv("ENV") == "production" or os.getenv("RENDER") is not None
 
 SECREST_CODE = os.getenv("SECREST_CODE")
 ALGORITH = os.getenv("ALGORITH")
@@ -82,11 +82,11 @@ async def send_otp_email(recipient_email: str, otp: str):
     data = {
         "sender": {"name": BREVO_SENDER_NAME, "email": BREVO_SENDER_EMAIL},
         "to": [{"email": recipient_email}],
-        "subject": f"{otp} is Your HireLense.ai OTP",
+        "subject": f"{otp} is Your TalentLens.ai OTP",
         "htmlContent": f"""
         <html>
             <body>
-                <h2>HireLense.ai Email Verification</h2>
+                <h2>TalentLens.ai Email Verification</h2>
 
                 <p>Your verification OTP is:</p>
 
